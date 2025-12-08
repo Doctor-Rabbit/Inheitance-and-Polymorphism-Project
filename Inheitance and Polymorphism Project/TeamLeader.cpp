@@ -9,7 +9,7 @@ TeamLeader::TeamLeader()
 }
 
 TeamLeader::TeamLeader(const std::string& nameIn,
-    const std::string& empNumIn,
+    int empNumIn,
     const std::string& hireIn,
     int shiftIn,
     double payRateIn,
@@ -47,9 +47,7 @@ int TeamLeader::getAttendedTrainingHours() const {
 }
 
 void TeamLeader::printTeamLeader() const {
-    // Reuse ProductionWorker and Employee printing behavior
     printProductionWorker();
-
     std::cout << "Position Detail    : Team Leader\n"
         << "Monthly Bonus      : $" << monthlyBonus << "\n"
         << "Required Training  : " << requiredTrainingHours << " hours\n"

@@ -6,21 +6,27 @@ ProductionWorker::ProductionWorker()
 }
 
 ProductionWorker::ProductionWorker(const std::string& nameIn,
-    const std::string& empNumIn,
+    int empNumIn,
     const std::string& hireIn,
     int shiftIn,
     double payRateIn)
-    : Employee(nameIn, empNumIn, hireIn), // constructor chaining
-    shift(shiftIn),
-    hourlyPayRate(payRateIn) {
+    : Employee(nameIn, empNumIn, hireIn) {
+    setShift(shiftIn);          // may throw InvalidShift
+    setHourlyPayRate(payRateIn); // may throw InvalidPayRate
 }
 
 void ProductionWorker::setShift(int s) {
+    if (s != 1 && s != 2) {
+        throw InvalidShift();
+    }
     shift = s;
 }
 
-void ProductionWorker::setHourlyPayRate(double rate) {
-    hourlyPayRate = rate;
+void ProductionWorker::setHourlyPayRate(double r) {
+    if (r < 0.0) {
+        throw InvalidPayRate();
+    }
+    hourlyPayRate = r;
 }
 
 int ProductionWorker::getShift() const {
@@ -32,11 +38,8 @@ double ProductionWorker::getHourlyPayRate() const {
 }
 
 void ProductionWorker::printProductionWorker() const {
-    // Reuse Employee printing behavior
     printEmployee();
-
     std::cout << "Position           : Production Worker\n"
-        << "Shift              : "
-        << (shift == 1 ? "Day" : "Night") << "\n"
+        << "Shift              : " << (shift == 1 ? "Day" : "Night") << "\n"
         << "Hourly Pay Rate    : $" << hourlyPayRate << "\n";
 }

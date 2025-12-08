@@ -6,7 +6,7 @@ ShiftSupervisor::ShiftSupervisor()
 }
 
 ShiftSupervisor::ShiftSupervisor(const std::string& nameIn,
-    const std::string& empNumIn,
+    int empNumIn,
     const std::string& hireIn,
     double salaryIn,
     double bonusIn)
@@ -33,7 +33,6 @@ double ShiftSupervisor::getAnnualProductionBonus() const {
 
 void ShiftSupervisor::printShiftSupervisor() const {
     printEmployee();
-
     std::cout << "Position           : Shift Supervisor\n"
         << "Annual Salary      : $" << annualSalary << "\n"
         << "Annual Bonus       : $" << annualProductionBonus << "\n";

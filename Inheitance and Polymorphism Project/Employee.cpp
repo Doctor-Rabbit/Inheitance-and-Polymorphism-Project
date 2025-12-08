@@ -2,21 +2,26 @@
 
 // Default constructor
 Employee::Employee()
-    : name(""), employeeNumber(""), hireDate("") {
+    : name(""), employeeNumber(0), hireDate("") {
 }
 
 // Fully-parameterized constructor
 Employee::Employee(const std::string& nameIn,
-    const std::string& empNumIn,
-    const std::string& hireIn)
-    : name(nameIn), employeeNumber(empNumIn), hireDate(hireIn) {
+    int empNumIn,
+    const std::string& hireIn) {
+    setName(nameIn);
+    setEmployeeNumber(empNumIn);   // may throw InvalidEmployeeNumber
+    setHireDate(hireIn);
 }
 
 void Employee::setName(const std::string& n) {
     name = n;
 }
 
-void Employee::setEmployeeNumber(const std::string& num) {
+void Employee::setEmployeeNumber(int num) {
+    if (num < 0 || num > 9999) {
+        throw InvalidEmployeeNumber();
+    }
     employeeNumber = num;
 }
 
@@ -28,7 +33,7 @@ std::string Employee::getName() const {
     return name;
 }
 
-std::string Employee::getEmployeeNumber() const {
+int Employee::getEmployeeNumber() const {
     return employeeNumber;
 }
 
